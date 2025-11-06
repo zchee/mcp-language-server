@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/davecgh/go-spew/spew"
+
 	"github.com/isaacphi/mcp-language-server/internal/protocol"
 )
 

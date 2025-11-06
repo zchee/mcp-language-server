@@ -6,8 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/isaacphi/mcp-language-server/internal/protocol"
 	"github.com/stretchr/testify/assert"
+
+	"github.com/isaacphi/mcp-language-server/internal/protocol"
 )
 
 // Save original ReadFile function
