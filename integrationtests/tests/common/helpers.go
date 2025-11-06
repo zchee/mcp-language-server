@@ -186,7 +186,7 @@ func SnapshotTest(t *testing.T, languageName, toolName, testName, actualResult s
 
 	// Build path based on language/tool/testName hierarchy
 	snapshotDir := filepath.Join(repoRoot, "integrationtests", "snapshots", languageName, toolName)
-	if err := os.MkdirAll(snapshotDir, 0755); err != nil {
+	if err := os.MkdirAll(snapshotDir, 0o755); err != nil {
 		t.Fatalf("Failed to create snapshots directory: %v", err)
 	}
 
@@ -198,7 +198,7 @@ func SnapshotTest(t *testing.T, languageName, toolName, testName, actualResult s
 	// If snapshot doesn't exist or update flag is set, write the snapshot
 	_, err = os.Stat(snapshotFile)
 	if os.IsNotExist(err) || updateFlag {
-		if err := os.WriteFile(snapshotFile, []byte(actualResult), 0644); err != nil {
+		if err := os.WriteFile(snapshotFile, []byte(actualResult), 0o644); err != nil {
 			t.Fatalf("Failed to write snapshot: %v", err)
 		}
 		if os.IsNotExist(err) {
@@ -223,7 +223,7 @@ func SnapshotTest(t *testing.T, languageName, toolName, testName, actualResult s
 		// Create a diff file for debugging
 		diffFile := snapshotFile + ".diff"
 		diffContent := fmt.Sprintf("=== Expected ===\n%s\n\n=== Actual ===\n%s", expected, actualResult)
-		if err := os.WriteFile(diffFile, []byte(diffContent), 0644); err != nil {
+		if err := os.WriteFile(diffFile, []byte(diffContent), 0o644); err != nil {
 			t.Logf("Failed to write diff file: %v", err)
 		} else {
 			t.Logf("Wrote diff to: %s", diffFile)

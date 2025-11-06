@@ -65,7 +65,6 @@ func identifyOverlappingSymbols(ctx context.Context, client *lsp.Client, startLo
 
 // Gets the full code block surrounding the start of the input location
 func GetFullDefinition(ctx context.Context, client *lsp.Client, startLocation protocol.Location) (string, protocol.Location, protocol.DocumentSymbolResult, error) {
-
 	matchingSymbols, err := identifyOverlappingSymbols(ctx, client, startLocation)
 	if err != nil {
 		return "", protocol.Location{}, nil, err
@@ -157,7 +156,7 @@ func GetFullDefinition(ctx context.Context, client *lsp.Client, startLocation pr
 }
 
 // GetLineRangesToDisplay determines which lines should be displayed for a set of locations
-func GetLineRangesToDisplay(ctx context.Context, client *lsp.Client, locations []protocol.Location, totalLines int, contextLines int) (map[int]bool, error) {
+func GetLineRangesToDisplay(ctx context.Context, client *lsp.Client, locations []protocol.Location, totalLines, contextLines int) (map[int]bool, error) {
 	// Set to track which lines need to be displayed
 	linesToShow := make(map[int]bool)
 

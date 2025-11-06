@@ -10,8 +10,10 @@ import (
 	"strings"
 )
 
-var typeNames = make(map[*Type]string)
-var genTypes []*newType
+var (
+	typeNames = make(map[*Type]string)
+	genTypes  []*newType
+)
 
 func findTypeNames(model *Model) {
 	for _, s := range model.Structures {

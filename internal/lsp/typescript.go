@@ -55,7 +55,6 @@ func openAllTypeScriptFiles(ctx context.Context, client *Client, workspaceDir st
 
 		return nil
 	})
-
 	if err != nil {
 		return fmt.Errorf("error walking workspace directory: %w", err)
 	}

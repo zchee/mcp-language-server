@@ -158,12 +158,12 @@ func writemethods(model *Model) {
 	formatted, err := format.Source([]byte(content))
 	if err != nil {
 		failed := filepath.Join("/tmp", "methods.go.fail")
-		if err := os.WriteFile(failed, []byte(content), 0644); err != nil {
+		if err := os.WriteFile(failed, []byte(content), 0o644); err != nil {
 			panic(err)
 		}
 		log.Fatalf("formatting methods.go: %v (see %s)", err, failed)
 	}
-	if err := os.WriteFile(filepath.Join(*outputdir, "internal/lsp/methods.go"), formatted, 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(*outputdir, "internal/lsp/methods.go"), formatted, 0o644); err != nil {
 		log.Fatal(err)
 	}
 }
@@ -173,12 +173,12 @@ func formatTo(basename string, src []byte) {
 	formatted, err := format.Source(src)
 	if err != nil {
 		failed := filepath.Join("/tmp", basename+".fail")
-		if err := os.WriteFile(failed, src, 0644); err != nil {
+		if err := os.WriteFile(failed, src, 0o644); err != nil {
 			panic(err)
 		}
 		log.Fatalf("formatting %s: %v (see %s)", basename, err, failed)
 	}
-	if err := os.WriteFile(filepath.Join(*outputdir, basename), formatted, 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(*outputdir, basename), formatted, 0o644); err != nil {
 		log.Fatal(err)
 	}
 

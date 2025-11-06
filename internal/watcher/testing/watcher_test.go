@@ -36,7 +36,7 @@ func TestWatcherBasicFunctionality(t *testing.T) {
 
 	// Create a .gitignore file to test gitignore integration
 	gitignorePath := filepath.Join(testDir, ".gitignore")
-	err = os.WriteFile(gitignorePath, []byte("*.ignored\nignored_dir/\n"), 0644)
+	err = os.WriteFile(gitignorePath, []byte("*.ignored\nignored_dir/\n"), 0o644)
 	if err != nil {
 		t.Fatalf("Failed to write .gitignore: %v", err)
 	}
@@ -79,7 +79,7 @@ func TestWatcherBasicFunctionality(t *testing.T) {
 		// Create a test file
 		filePath := filepath.Join(testDir, "test.txt")
 		t.Logf("Creating test file: %s", filePath)
-		err := os.WriteFile(filePath, []byte("Test content"), 0644)
+		err := os.WriteFile(filePath, []byte("Test content"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to write file: %v", err)
 		}
@@ -116,7 +116,7 @@ func TestWatcherBasicFunctionality(t *testing.T) {
 
 		// Modify the test file
 		filePath := filepath.Join(testDir, "test.txt")
-		err := os.WriteFile(filePath, []byte("Modified content"), 0644)
+		err := os.WriteFile(filePath, []byte("Modified content"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to modify file: %v", err)
 		}
@@ -190,7 +190,7 @@ func TestGitignoreIntegration(t *testing.T) {
 
 	// Create a .gitignore file for testing
 	gitignorePath := filepath.Join(testDir, ".gitignore")
-	err = os.WriteFile(gitignorePath, []byte("# Test gitignore file\n*.ignored\nignored_dir/\n"), 0644)
+	err = os.WriteFile(gitignorePath, []byte("# Test gitignore file\n*.ignored\nignored_dir/\n"), 0o644)
 	if err != nil {
 		t.Fatalf("Failed to write .gitignore: %v", err)
 	}
@@ -233,7 +233,7 @@ func TestGitignoreIntegration(t *testing.T) {
 
 		// Create a file that should be ignored because it's a temp file
 		filePath := filepath.Join(testDir, "test.tmp")
-		err := os.WriteFile(filePath, []byte("This file should be ignored"), 0644)
+		err := os.WriteFile(filePath, []byte("This file should be ignored"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to write file: %v", err)
 		}
@@ -258,7 +258,7 @@ func TestGitignoreIntegration(t *testing.T) {
 
 		// Create a file that should be ignored because it ends with tilde
 		filePath := filepath.Join(testDir, "test.txt~")
-		err := os.WriteFile(filePath, []byte("This tilde file should be ignored"), 0644)
+		err := os.WriteFile(filePath, []byte("This tilde file should be ignored"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to write file: %v", err)
 		}
@@ -282,14 +282,14 @@ func TestGitignoreIntegration(t *testing.T) {
 
 		// Create a directory that should be excluded by default
 		dirPath := filepath.Join(testDir, ".git")
-		err := os.MkdirAll(dirPath, 0755)
+		err := os.MkdirAll(dirPath, 0o755)
 		if err != nil {
 			t.Fatalf("Failed to create directory: %v", err)
 		}
 
 		// Create a file in the excluded directory
 		filePath := filepath.Join(dirPath, "file.txt")
-		err = os.WriteFile(filePath, []byte("This file should be ignored"), 0644)
+		err = os.WriteFile(filePath, []byte("This file should be ignored"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to write file: %v", err)
 		}
@@ -313,7 +313,7 @@ func TestGitignoreIntegration(t *testing.T) {
 
 		// Create a file that should NOT be ignored
 		filePath := filepath.Join(testDir, "test.txt")
-		err := os.WriteFile(filePath, []byte("This file should NOT be ignored"), 0644)
+		err := os.WriteFile(filePath, []byte("This file should NOT be ignored"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to write file: %v", err)
 		}
@@ -394,7 +394,7 @@ func TestRapidChangesDebouncing(t *testing.T) {
 
 		// Create a file first
 		filePath := filepath.Join(testDir, "rapid.txt")
-		err := os.WriteFile(filePath, []byte("Initial content"), 0644)
+		err := os.WriteFile(filePath, []byte("Initial content"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to write file: %v", err)
 		}
@@ -409,7 +409,7 @@ func TestRapidChangesDebouncing(t *testing.T) {
 
 		// Make multiple rapid changes
 		for range 5 {
-			err := os.WriteFile(filePath, []byte("Content update"), 0644)
+			err := os.WriteFile(filePath, []byte("Content update"), 0o644)
 			if err != nil {
 				t.Fatalf("Failed to modify file: %v", err)
 			}

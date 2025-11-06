@@ -54,5 +54,4 @@ func TestOutgoingCalls(t *testing.T) {
 			common.SnapshotTest(t, "go", "call_hierarchy", tc.snapshotName, result)
 		})
 	}
-
 }

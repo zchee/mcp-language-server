@@ -33,7 +33,6 @@ func TestDiagnostics(t *testing.T) {
 		}
 		// Wait for indexing to complete. clangd won't index files until they are opened.
 		time.Sleep(10 * time.Second)
-
 	}
 
 	// Test with a clean file

@@ -78,7 +78,6 @@ func generateMethodForRequest(out *bytes.Buffer, r *Request) {
 		fmt.Fprintf(out, ", params protocol.%s", paramType)
 	}
 	if resultType != "" {
-
 		fmt.Fprintf(out, ") (%s, error) {\n", resultType)
 	} else {
 		fmt.Fprintf(out, ") error {\n")

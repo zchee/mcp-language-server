@@ -42,7 +42,7 @@ exact_file.txt
 # Ignore files with a pattern
 **/temp_*.log
 `
-	err = os.WriteFile(gitignorePath, []byte(gitignoreContent), 0644)
+	err = os.WriteFile(gitignorePath, []byte(gitignoreContent), 0o644)
 	if err != nil {
 		t.Fatalf("Failed to write .gitignore: %v", err)
 	}
@@ -83,7 +83,7 @@ exact_file.txt
 		mockClient.ResetEvents()
 
 		filePath := filepath.Join(testDir, "test.ignored")
-		err := os.WriteFile(filePath, []byte("This file should be ignored by gitignore"), 0644)
+		err := os.WriteFile(filePath, []byte("This file should be ignored by gitignore"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to write file: %v", err)
 		}
@@ -104,13 +104,13 @@ exact_file.txt
 		mockClient.ResetEvents()
 
 		dirPath := filepath.Join(testDir, "ignored_dir")
-		err := os.MkdirAll(dirPath, 0755)
+		err := os.MkdirAll(dirPath, 0o755)
 		if err != nil {
 			t.Fatalf("Failed to create directory: %v", err)
 		}
 
 		filePath := filepath.Join(dirPath, "file.txt")
-		err = os.WriteFile(filePath, []byte("This file should be ignored due to gitignore dir pattern"), 0644)
+		err = os.WriteFile(filePath, []byte("This file should be ignored due to gitignore dir pattern"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to write file: %v", err)
 		}
@@ -131,7 +131,7 @@ exact_file.txt
 		mockClient.ResetEvents()
 
 		filePath := filepath.Join(testDir, "exact_file.txt")
-		err := os.WriteFile(filePath, []byte("This file should be ignored by exact match in gitignore"), 0644)
+		err := os.WriteFile(filePath, []byte("This file should be ignored by exact match in gitignore"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to write file: %v", err)
 		}
@@ -152,13 +152,13 @@ exact_file.txt
 		mockClient.ResetEvents()
 
 		filePath := filepath.Join(testDir, "subdir")
-		err := os.MkdirAll(filePath, 0755)
+		err := os.MkdirAll(filePath, 0o755)
 		if err != nil {
 			t.Fatalf("Failed to create directory: %v", err)
 		}
 
 		filePath = filepath.Join(filePath, "temp_123.log")
-		err = os.WriteFile(filePath, []byte("This file should be ignored by pattern match in gitignore"), 0644)
+		err = os.WriteFile(filePath, []byte("This file should be ignored by pattern match in gitignore"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to write file: %v", err)
 		}
@@ -179,7 +179,7 @@ exact_file.txt
 		mockClient.ResetEvents()
 
 		filePath := filepath.Join(testDir, "regular_file.txt")
-		err := os.WriteFile(filePath, []byte("This file should NOT be ignored"), 0644)
+		err := os.WriteFile(filePath, []byte("This file should NOT be ignored"), 0o644)
 		if err != nil {
 			t.Fatalf("Failed to write file: %v", err)
 		}

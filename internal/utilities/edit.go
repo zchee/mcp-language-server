@@ -87,7 +87,7 @@ func ApplyTextEdits(uri protocol.DocumentUri, edits []protocol.TextEdit) error {
 		newContent.WriteString(lineEnding)
 	}
 
-	if err := osWriteFile(path, []byte(newContent.String()), 0644); err != nil {
+	if err := osWriteFile(path, []byte(newContent.String()), 0o644); err != nil {
 		return fmt.Errorf("failed to write file: %w", err)
 	}
 
@@ -184,7 +184,7 @@ func ApplyDocumentChange(change protocol.DocumentChange) error {
 				}
 			}
 		}
-		if err := osWriteFile(path, []byte(""), 0644); err != nil {
+		if err := osWriteFile(path, []byte(""), 0o644); err != nil {
 			return fmt.Errorf("failed to create file: %w", err)
 		}
 	}

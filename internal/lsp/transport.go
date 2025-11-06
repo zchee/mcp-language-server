@@ -14,9 +14,11 @@ import (
 )
 
 // Create component-specific loggers
-var lspLogger = logging.NewLogger(logging.LSP)
-var wireLogger = logging.NewLogger(logging.LSPWire)
-var processLogger = logging.NewLogger(logging.LSPProcess)
+var (
+	lspLogger     = logging.NewLogger(logging.LSP)
+	wireLogger    = logging.NewLogger(logging.LSPWire)
+	processLogger = logging.NewLogger(logging.LSPProcess)
+)
 
 var (
 	ErrContentModified = errors.New("content modified")
@@ -199,7 +201,7 @@ func (c *Client) handleMessages() {
 }
 
 // Call makes a request and waits for the response
-func (c *Client) Call(ctx context.Context, method string, params any, result any) error {
+func (c *Client) Call(ctx context.Context, method string, params, result any) error {
 	id := c.nextID.Add(1)
 
 	lspLogger.Debug("Making call: method=%s id=%v", method, id)
@@ -279,5 +281,7 @@ func (c *Client) Notify(ctx context.Context, method string, params any) error {
 	return nil
 }
 
-type NotificationHandler func(params json.RawMessage)
-type ServerRequestHandler func(params json.RawMessage) (any, error)
+type (
+	NotificationHandler  func(params json.RawMessage)
+	ServerRequestHandler func(params json.RawMessage) (any, error)
+)

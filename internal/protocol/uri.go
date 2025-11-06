@@ -62,7 +62,7 @@ type URI = string
 // The empty DocumentUri is valid.
 func (uri *DocumentUri) UnmarshalText(data []byte) (err error) {
 	*uri, err = ParseDocumentUri(string(data))
-	return
+	return err
 }
 
 // Path returns the file path for the given URI.

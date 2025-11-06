@@ -127,7 +127,6 @@ func (s *mcpServer) initializeLSP() error {
 }
 
 func (s *mcpServer) openInitialFiles() {
-
 	err := filepath.WalkDir(s.config.workspaceDir, func(path string, d os.DirEntry, err error) error {
 		if err != nil {
 			return err

@@ -75,7 +75,7 @@ func (ts *TestSuite) Setup() error {
 	}
 
 	testOutputDir := filepath.Join(pkgDir, "test-output")
-	if err := os.MkdirAll(testOutputDir, 0755); err != nil {
+	if err := os.MkdirAll(testOutputDir, 0o755); err != nil {
 		return fmt.Errorf("failed to create test-output directory: %w", err)
 	}
 
@@ -100,14 +100,14 @@ func (ts *TestSuite) Setup() error {
 	}
 
 	// Create a fresh directory
-	if err := os.MkdirAll(tempDir, 0755); err != nil {
+	if err := os.MkdirAll(tempDir, 0o755); err != nil {
 		return fmt.Errorf("failed to create test directory: %w", err)
 	}
 	ts.TempDir = tempDir
 	ts.t.Logf("Created test directory: %s", tempDir)
 
 	// Set up logging
-	if err := os.MkdirAll(logsDir, 0755); err != nil {
+	if err := os.MkdirAll(logsDir, 0o755); err != nil {
 		return fmt.Errorf("failed to create logs directory: %w", err)
 	}
 
@@ -145,7 +145,7 @@ func (ts *TestSuite) Setup() error {
 	ts.t.Logf("Logs will be written to: %s (log level: %s)", ts.logFile, logLevel.String())
 
 	// Copy workspace template
-	if err := os.MkdirAll(workspaceDir, 0755); err != nil {
+	if err := os.MkdirAll(workspaceDir, 0o755); err != nil {
 		return fmt.Errorf("failed to create workspace directory: %w", err)
 	}
 
@@ -242,11 +242,11 @@ func (ts *TestSuite) WriteFile(relPath, content string) error {
 	path := filepath.Join(ts.WorkspaceDir, relPath)
 	dir := filepath.Dir(path)
 
-	if err := os.MkdirAll(dir, 0755); err != nil {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return fmt.Errorf("failed to create directory %s: %w", dir, err)
 	}
 
-	if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
 		return fmt.Errorf("failed to write file %s: %w", path, err)
 	}
 

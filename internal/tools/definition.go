@@ -37,7 +37,6 @@ func ReadDefinition(ctx context.Context, client *lsp.Client, symbolName string) 
 			// Handle different matching strategies based on the search term
 			if strings.Contains(symbolName, ".") {
 				// For qualified names like "Type.Method", don't do fuzzy match
-
 			} else if vKind == protocol.Method {
 				// For methods, only match if the method name matches exactly Type.symbolName or Type::symbolName or symbolName
 				if strings.HasSuffix(thisName, "::"+symbolName) || strings.HasSuffix(symbolName, "::"+thisName) {

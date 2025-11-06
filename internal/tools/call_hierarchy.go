@@ -18,10 +18,9 @@ func GetCallees(ctx context.Context, client *lsp.Client, symbolName string, maxD
 	return getCallHierarchy(ctx, client, symbolName, maxDepth, recurseOutgoingCalls)
 }
 
-func getCallHierarchy(
-	ctx context.Context, client *lsp.Client, symbolName string, maxDepth int,
-	recurse func(ctx context.Context, client *lsp.Client, item protocol.CallHierarchyItem, result *strings.Builder, depth int, maxDepth int),
-) (string, error) {
+type recurseFunc func(ctx context.Context, client *lsp.Client, item protocol.CallHierarchyItem, result *strings.Builder, depth, maxDepth int)
+
+func getCallHierarchy(ctx context.Context, client *lsp.Client, symbolName string, maxDepth int, recurse recurseFunc) (string, error) {
 	// First get the symbol location like ReadDefinition does
 	symbolName, results, err := QuerySymbol(ctx, client, symbolName)
 	if err != nil {
@@ -81,8 +80,7 @@ func getCallHierarchy(
 	return result.String(), nil
 }
 
-func recurseIncomingCalls(ctx context.Context, client *lsp.Client, item protocol.CallHierarchyItem, result *strings.Builder, depth int, maxDepth int) {
-
+func recurseIncomingCalls(ctx context.Context, client *lsp.Client, item protocol.CallHierarchyItem, result *strings.Builder, depth, maxDepth int) {
 	var prefix string
 	if depth != 0 {
 		prefix = strings.Repeat(" ", (depth-1)*2+2)
@@ -121,7 +119,6 @@ func recurseIncomingCalls(ctx context.Context, client *lsp.Client, item protocol
 	calls, err := client.IncomingCalls(ctx, protocol.CallHierarchyIncomingCallsParams{
 		Item: item,
 	})
-
 	if err != nil {
 		result.WriteString(prefix)
 		result.WriteString("Error: ")
@@ -140,8 +137,7 @@ func recurseIncomingCalls(ctx context.Context, client *lsp.Client, item protocol
 	}
 }
 
-func recurseOutgoingCalls(ctx context.Context, client *lsp.Client, item protocol.CallHierarchyItem, result *strings.Builder, depth int, maxDepth int) {
-
+func recurseOutgoingCalls(ctx context.Context, client *lsp.Client, item protocol.CallHierarchyItem, result *strings.Builder, depth, maxDepth int) {
 	var prefix string
 	if depth != 0 {
 		prefix = strings.Repeat(" ", (depth-1)*2+2)
@@ -180,7 +176,6 @@ func recurseOutgoingCalls(ctx context.Context, client *lsp.Client, item protocol
 	calls, err := client.OutgoingCalls(ctx, protocol.CallHierarchyOutgoingCallsParams{
 		Item: item,
 	})
-
 	if err != nil {
 		result.WriteString(prefix)
 		result.WriteString("Error: ")

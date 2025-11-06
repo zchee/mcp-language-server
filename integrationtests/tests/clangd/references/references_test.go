@@ -102,7 +102,7 @@ func TestFindReferences(t *testing.T) {
 
 // countFilesInResult counts the number of unique files mentioned in the result
 // It now normalizes paths relative to the workspace for more robust counting.
-func countFilesInResult(result string, workspaceDir string) int {
+func countFilesInResult(result, workspaceDir string) int {
 	fileMap := make(map[string]bool)
 
 	// Normalize workspaceDir path for string matching

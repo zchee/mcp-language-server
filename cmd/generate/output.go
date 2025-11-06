@@ -254,7 +254,6 @@ func genStructs(model *Model) {
 	types["LSPAny"] = "type LSPAny = any\n"
 	// A special case, the only previously existing Or type
 	types["DocumentDiagnosticReport"] = "type DocumentDiagnosticReport = Or_DocumentDiagnosticReport // (alias) \n"
-
 }
 
 // "FooBar" -> "fooBar"
@@ -349,6 +348,7 @@ func genGenTypes() {
 		types[nm] = out.String()
 	}
 }
+
 func genConsts(model *Model) {
 	for _, e := range model.Enumerations {
 		out := new(bytes.Buffer)

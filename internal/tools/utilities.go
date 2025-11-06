@@ -171,7 +171,6 @@ func FormatLinesWithRanges(lines []string, ranges []LineRange) string {
 }
 
 func doQuerySymbol(ctx context.Context, client *lsp.Client, symbolName string) ([]protocol.WorkspaceSymbolResult, error) {
-
 	symbolResult, err := client.Symbol(ctx, protocol.WorkspaceSymbolParams{
 		Query: symbolName,
 	})

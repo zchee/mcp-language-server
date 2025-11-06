@@ -206,7 +206,6 @@ func (w *WorkspaceWatcher) WatchWorkspace(ctx context.Context, workspacePath str
 
 		return nil
 	})
-
 	if err != nil {
 		watcherLogger.Fatal("Error walking workspace: %v", err)
 	}
